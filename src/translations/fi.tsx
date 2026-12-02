@@ -4,7 +4,6 @@ import type { Translations } from "./en";
 
 const translations: Translations = {
   title: "Larp.fi",
-  stagingTitle: "Larp.fi (STAGING)",
 
   Common: {
     actions: {

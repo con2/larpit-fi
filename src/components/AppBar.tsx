@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { auth } from "@/auth";
-import { featureFlags, isStaging, kompassiProfileUrl } from "@/config";
+import { featureFlags, kompassiProfileUrl } from "@/config";
 import type { SupportedLanguage } from "@/i18n/locales";
 import { getInfoMenuPages } from "@/models/Page";
 import { pagePathInUiLanguage } from "@/models/Page.client";
@@ -161,7 +161,6 @@ export default async function AppBar({ locale }: Props) {
         <div className="lf-appbar__start">
           <Link href="/" className="lf-logo">
             larp<span>.fi</span>
-            {isStaging && <span className="lf-staging">staging</span>}
           </Link>
           <div className="lf-desktop-only">
             <NavLinks items={navItems} label={t.mainNavigation}>

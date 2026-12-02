@@ -3,7 +3,6 @@ import { JSX, ReactNode } from "react";
 
 const translations = {
   title: "Larp.fi",
-  stagingTitle: "Larp.fi (STAGING)",
 
   Common: {
     actions: {

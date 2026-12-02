@@ -30,7 +30,6 @@ export const kompassiOidc = {
 
 // User-visible public base URL of the service
 export const publicUrl = process.env.AUTH_URL || "http://localhost:3158";
-export const isStaging = publicUrl.includes("dev.larp.fi");
 
 // Auth.js
 export const authSecret =
