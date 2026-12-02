@@ -2186,6 +2186,19 @@ const translations = {
     lede: "The address may have a typo in it, or the page may have been removed.",
     frontPage: "Front page",
   },
+  SignInErrorPage: {
+    eyebrow: "Sign-in failed",
+    emailNotVerified: {
+      title: "Verify your email address first",
+      lede: "Larp.fi links your account to your Kompassi account by email address, so the address must be verified in Kompassi before you can sign in. Open the verification link Kompassi emailed you, or request a new one, and then sign in again.",
+    },
+    other: {
+      title: "Sign-in did not succeed",
+      lede: "Something went wrong while signing you in. Please try again. If the problem persists, contact the administrators.",
+    },
+    verifyInKompassi: "Verify email in Kompassi",
+    signInAgain: "Sign in again",
+  },
   Navigation: {
     actions: {
       addLarp: "Add a larp",

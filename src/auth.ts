@@ -97,6 +97,8 @@ const config: NextAuthConfig = {
       ...kompassiOidc,
     },
   ],
+  // A denied or failed sign-in lands here with ?error=<type> instead of on Auth.js' own page.
+  pages: { error: "/sign-in-error" },
   session: { strategy: "jwt", maxAge: fallbackMaxAgeSeconds },
   jwt: {
     maxAge: fallbackMaxAgeSeconds,

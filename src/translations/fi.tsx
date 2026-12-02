@@ -2223,6 +2223,19 @@ const translations: Translations = {
     lede: "Osoitteessa voi olla kirjoitusvirhe, tai sivu on ehkä poistettu.",
     frontPage: "Etusivulle",
   },
+  SignInErrorPage: {
+    eyebrow: "Kirjautuminen epäonnistui",
+    emailNotVerified: {
+      title: "Vahvista ensin sähköpostiosoitteesi",
+      lede: "Larp.fi yhdistää käyttäjätilisi Kompassi-tunnukseesi sähköpostiosoitteen perusteella, joten osoitteen täytyy olla vahvistettu Kompassissa ennen kuin voit kirjautua sisään. Avaa Kompassin sinulle lähettämä vahvistuslinkki tai pyydä uusi, ja kirjaudu sitten uudelleen.",
+    },
+    other: {
+      title: "Kirjautuminen ei onnistunut",
+      lede: "Kirjautumisessa tapahtui virhe. Yritä uudelleen. Jos ongelma toistuu, ota yhteyttä ylläpitoon.",
+    },
+    verifyInKompassi: "Vahvista sähköposti Kompassissa",
+    signInAgain: "Kirjaudu uudelleen",
+  },
   Navigation: {
     actions: {
       addLarp: "Lisää larppi",

@@ -16,6 +16,8 @@ export const databaseReplicaUrl = process.env.DATABASE_URL_REPLICA || undefined;
 const kompassiBaseUrl =
   process.env.NEXT_PUBLIC_KOMPASSI_BASE_URL || "https://dev.kompassi.eu";
 export const kompassiProfileUrl = `${kompassiBaseUrl}/profile`;
+/** Shows whether a verification email is pending and lets the user request a new one. */
+export const kompassiEmailVerificationUrl = `${kompassiBaseUrl}/profile/email/verify`;
 export const kompassiOidc = {
   issuer: `${kompassiBaseUrl}/oidc`,
   clientId:
