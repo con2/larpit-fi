@@ -58,7 +58,9 @@ npm run db:load             # Mirror the public larps of larp.fi into the databa
 - Prisma only appends native enum values: add new values at the end of the enum.
 - A to-one `.include()` with a callback is typed nullable whatever the relation says, because a `where` in the callback could drop the row. When the callback only selects columns on a required relation, narrow with `required()` from `src/prisma/include.ts` instead of handling a null that cannot happen.
 - `migrations/` is excluded from `tsc` and ESLint. Each `migration.ts` is frozen at the API of the release that rendered it and only its compiled `ops.json` is ever executed; the ORM keeps changing the authoring API between release candidates, and rewriting applied migrations to follow it buys nothing.
-- `pg` and `@types/pg` stay pinned to the versions the Prisma runtime bundles.
+- `pg` and `@types/pg` are peer dependencies of the Prisma runtime, not bundled with it. Keep both
+  inside the ranges it declares (`npm view @prisma/orm-postgres@<ver> peerDependencies`), so that
+  the `pg.Pool` passed to Prisma and the `pg` types Prisma declares come from one copy.
 - Prisma packages are pinned exactly and move together: `@prisma/orm-postgres` and `@prisma/orm-toolchain` share a version, the `prisma` CLI is the release whose own dependency on `@prisma/orm-toolchain` names that version (`npm view prisma@<ver> dependencies`), and `@prisma/cli-engine` is what that toolchain lists as a peer. Release notes with per-version breaking changes and codemods live under `node_modules/@prisma/orm-postgres/skills/prisma-8/upgrading/app/upgrades/`; copy a codemod out of `node_modules` before running it, since Node refuses to strip types there. A release that changes storage hashes needs `prisma db sign` on every database (`chart/README.md`).
 - The CLI's "Prisma agent skills are out of date" warning is expected: skills are read from
   `node_modules`, and `prisma skills sync` (which copies them into four harness directories) is
