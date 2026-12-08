@@ -31,11 +31,17 @@ function fakeFetch(subalbums: { path: string; eventMetadataUrl: string }[]) {
 }
 
 async function createLarp(links: { type: LarpLinkType; href: string }[] = []) {
-  return db.orm.public.Larp.create({
+  const larp = await db.orm.public.Larp.create({
     name: "Test Larp",
     language: Language.fi,
-    links: (larpLinks) => larpLinks.create(links),
   });
+  // The ORM throws on an insert of zero rows.
+  if (links.length > 0) {
+    await db.orm.public.LarpLink.createAndCount(
+      links.map((link) => ({ ...link, larpId: larp.id })),
+    );
+  }
+  return larp;
 }
 
 async function photosLinks(larpId: string) {

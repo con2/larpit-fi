@@ -30,7 +30,7 @@
     "@aws-sdk/s3-request-presigner": "^3.1163.0",
     "@con2/components": "github:con2/components#v5.3.1",
     "@js-temporal/polyfill": "^0.5.1",
-    "@prisma/orm-postgres": "8.0.0-rc.22",
+    "@prisma/orm-postgres": "8.0.0-rc.25",
     "bootstrap": "^5.3.8",
     "csv": "^6.6.4",
     "diff": "^9.0.0",
@@ -53,8 +53,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@prisma/cli-engine": "0.9.0",
-    "@prisma/orm-toolchain": "8.0.0-rc.22",
+    "@prisma/cli-engine": "0.10.4",
+    "@prisma/orm-toolchain": "8.0.0-rc.25",
     "@smithy/protocol-http": "^5.6.2",
     "@smithy/types": "^4.20.0",
     "@types/node": "^26.6.6",
@@ -69,7 +69,7 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
     "prettier": "^3.9.10",
-    "prisma": "8.0.0-rc.30",
+    "prisma": "8.0.0-rc.36",
     "sass": "^1.108.0",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
