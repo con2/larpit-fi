@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1",
+  "formatVersion": 1,
   "targetFamily": "sql",
   "target": "postgres",
-  "profileHash": "3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2",
+  "profileHash": "acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310",
   "roots": {
     "account": {
       "model": "Account",
@@ -3322,23 +3322,6 @@
                   "onDelete": "setNull",
                   "source": {
                     "columns": [
-                      "municipality_id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "larp"
-                  },
-                  "target": {
-                    "columns": [
-                      "id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "municipality"
-                  }
-                },
-                {
-                  "onDelete": "setNull",
-                  "source": {
-                    "columns": [
                       "header_image_id"
                     ],
                     "namespaceId": "public",
@@ -3350,6 +3333,23 @@
                     ],
                     "namespaceId": "public",
                     "tableName": "header_image"
+                  }
+                },
+                {
+                  "onDelete": "setNull",
+                  "source": {
+                    "columns": [
+                      "municipality_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "larp"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "municipality"
                   }
                 }
               ],
@@ -3704,23 +3704,6 @@
               },
               "foreignKeys": [
                 {
-                  "onDelete": "cascade",
-                  "source": {
-                    "columns": [
-                      "larp_id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "larp_tag"
-                  },
-                  "target": {
-                    "columns": [
-                      "id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "larp"
-                  }
-                },
-                {
                   "index": {
                     "name": "larp_tag_tag_id_idx_94b47830"
                   },
@@ -3738,6 +3721,23 @@
                     ],
                     "namespaceId": "public",
                     "tableName": "tag"
+                  }
+                },
+                {
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "larp_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "larp_tag"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "larp"
                   }
                 }
               ],
@@ -4920,10 +4920,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "35f37c211c5d5bfe922c09f015cfd449f8155e90130c014589c3bf40430f87f9"
+    "storageHash": "9f14d3ec105c0025b9f75078fb0a6ac61bca6b1973cbf2310e955d61d583f580"
   },
   "execution": {
-    "executionHash": "050d797e9fb0bccbcb0ee205a1438bc9ff0057ec0e78c375852444e30b21f14d",
+    "executionHash": "265772402060bab61618ac7982ce48a31db2452e37b67e95275962fad45abd67",
     "mutations": {
       "defaults": [
         {
@@ -5030,37 +5030,28 @@
       ]
     }
   },
-  "capabilities": {
-    "postgres": {
-      "distinctOn": true,
-      "forKeyShare": true,
-      "forNoKeyUpdate": true,
-      "jsonAgg": true,
-      "lateral": true,
-      "limit": true,
-      "orderBy": true,
-      "returning": true
-    },
-    "sql": {
-      "checkConstraint": true,
-      "defaultInInsert": true,
-      "enums": true,
-      "forShare": true,
-      "forUpdate": true,
-      "insertOnConflictSkip": true,
-      "insertOnConflictTarget": true,
-      "insertOnConflictWithoutTarget": true,
-      "jsonAgg": true,
-      "jsonAggWithoutTruncation": true,
-      "lateral": true,
-      "lockNowait": true,
-      "lockOf": true,
-      "lockSkipLocked": true,
-      "outerReferencesInDerivedTables": true,
-      "returning": true,
-      "scalarList": true
-    }
-  },
+  "requiredCapabilities": [
+    "conn.interactiveTransactions",
+    "db.checkConstraint",
+    "db.defaultInInsert",
+    "db.distinctOn",
+    "db.forKeyShare",
+    "db.forNoKeyUpdate",
+    "db.forShare",
+    "db.forUpdate",
+    "db.insertOnConflictSkip",
+    "db.insertOnConflictTarget",
+    "db.insertOnConflictWithoutTarget",
+    "db.jsonAgg",
+    "db.jsonAggWithoutTruncation",
+    "db.lateral",
+    "db.lockNowait",
+    "db.lockOf",
+    "db.lockSkipLocked",
+    "db.outerReferencesInDerivedTables",
+    "db.returning",
+    "db.scalarList"
+  ],
   "extensions": {},
   "meta": {},
   "_generated": {
