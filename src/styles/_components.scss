@@ -2177,7 +2177,7 @@ html[lang="en"] {
 
 .lf-mod-facts {
   display: grid;
-  grid-template-columns: minmax(auto, 16em) minmax(0, 1fr);
+  grid-template-columns: fit-content(16em) minmax(0, 1fr);
   gap: 6px 14px;
   margin: 0;
   font-size: 15px;

@@ -1,3 +1,8 @@
+// Global styles must be imported before any component: CSS is emitted in import
+// order, and CSS modules override global classes of equal specificity.
+import "./globals.scss";
+import "@con2/components/icons/material-symbol.css";
+
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { cookies } from "next/headers";
@@ -22,8 +27,6 @@ import {
 } from "@/theme";
 import { getTranslations } from "@/translations";
 import { fontVariableClassNames } from "./fonts";
-import "./globals.scss";
-import "@con2/components/icons/material-symbol.css";
 
 interface Props {
   children: ReactNode;
