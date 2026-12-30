@@ -175,7 +175,7 @@ export async function markChecked(
     larpId: request.larpId,
   });
 
-  await db.orm.public.ModerationRequest.where({ id: request.id }).update({
+  await db.orm.public.ModerationRequest.where({ id: request.id }).updateFirst({
     status: EditStatus.APPROVED,
     resolvedAt: iso(new Date()),
     resolvedById: actor.id,

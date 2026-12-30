@@ -586,7 +586,7 @@ async function handleRequestStatusUpdate(
     resolvedMessage = reason;
   }
 
-  await tx.orm.public.ModerationRequest.where({ id: requestId }).update({
+  await tx.orm.public.ModerationRequest.where({ id: requestId }).updateFirst({
     ...changeColumns,
     larpId,
     resolvedAt,
@@ -650,7 +650,7 @@ export async function approveUpdateLarpRequest(
       ]),
     );
 
-    await tx.orm.public.Larp.where({ id: larp.id }).update({
+    await tx.orm.public.Larp.where({ id: larp.id }).updateFirst({
       ...data,
       updateCount: larp.updateCount + 1,
     });
@@ -702,7 +702,7 @@ export async function rejectRequest(
     throw new Error("Request is already resolved");
   }
 
-  await db.orm.public.ModerationRequest.where({ id: request.id }).update({
+  await db.orm.public.ModerationRequest.where({ id: request.id }).updateFirst({
     status: EditStatus.REJECTED,
     resolvedAt: iso(new Date()),
     resolvedById: resolvedBy.id,
@@ -730,7 +730,7 @@ export async function approveDeleteLarpRequest(
   });
 
   // The request row cascades away with the larp, taking the resolution with it.
-  await db.orm.public.Larp.where({ id: larpId }).delete();
+  await db.orm.public.Larp.where({ id: larpId }).deleteFirst();
 
   if (larp?.headerImageId) await deleteHeaderImage(larp.headerImageId);
 

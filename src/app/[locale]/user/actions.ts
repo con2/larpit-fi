@@ -40,7 +40,7 @@ export async function setUserRole(
     role,
   });
 
-  await db.orm.public.User.where({ id: userId }).update({ role });
+  await db.orm.public.User.where({ id: userId }).updateFirst({ role });
 
   revalidatePath(`/${locale}/user`);
 }

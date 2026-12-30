@@ -39,7 +39,7 @@ export async function removeRole(
     larpId,
     userId: targetUserId,
     role,
-  }).delete();
+  }).deleteFirst();
 
   revalidatePath(`/${locale}/larp/${larpId}/roles`);
   redirect(`/${locale}/larp/${larpId}/roles`);
@@ -67,7 +67,7 @@ export async function removeUnauthenticatedSignup(
   await db.orm.public.UnauthenticatedSignup.where({
     id: signupId,
     larpId,
-  }).delete();
+  }).deleteFirst();
 
   revalidatePath(`/${locale}/larp/${larpId}/roles`);
   redirect(`/${locale}/larp/${larpId}/roles`);

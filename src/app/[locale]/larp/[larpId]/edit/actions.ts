@@ -137,7 +137,7 @@ export async function setEditFormPreference(
   const user = await getUserFromSession(session);
   if (!user) throw new Error("Not logged in");
 
-  await db.orm.public.User.where({ id: user.id }).update({
+  await db.orm.public.User.where({ id: user.id }).updateFirst({
     editFormPreference: preference,
   });
 

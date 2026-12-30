@@ -253,12 +253,14 @@ async function setHeaderImageId(
   headerImageId: string | null,
 ) {
   if (target.kind === "larp") {
-    await db.orm.public.Larp.where({ id: target.id }).update({ headerImageId });
+    await db.orm.public.Larp.where({ id: target.id }).updateFirst({
+      headerImageId,
+    });
   } else {
     await db.orm.public.Page.where({
       slug: target.slug,
       language: target.language,
-    }).update({ headerImageId });
+    }).updateFirst({ headerImageId });
   }
 }
 
@@ -291,7 +293,7 @@ export async function updateHeaderImage(id: string, meta: HeaderImageMeta) {
     (field) => Math.abs(old[field] - meta.crop[field]) > 1e-6,
   );
   if (!cropChanged) {
-    await db.orm.public.HeaderImage.where({ id }).update(settings);
+    await db.orm.public.HeaderImage.where({ id }).updateFirst(settings);
     return;
   }
 
@@ -300,7 +302,7 @@ export async function updateHeaderImage(id: string, meta: HeaderImageMeta) {
   if (!original) throw new HeaderImageFailure("notFound");
   const revision = row.revision + 1;
   await putVariants(id, original, row, meta.crop, revision);
-  await db.orm.public.HeaderImage.where({ id }).update({
+  await db.orm.public.HeaderImage.where({ id }).updateFirst({
     ...settings,
     ...cropColumns(meta.crop),
     revision,
@@ -311,7 +313,7 @@ export async function updateHeaderImage(id: string, meta: HeaderImageMeta) {
 /** Deletes the image's files and row; larps and pages showing it lose their header image. */
 export async function deleteHeaderImage(id: string) {
   await getStorage().deletePrefix(headerPrefix(id));
-  await db.orm.public.HeaderImage.where({ id }).delete();
+  await db.orm.public.HeaderImage.where({ id }).deleteFirst();
 }
 
 export function revalidateHeaderImageTargets(

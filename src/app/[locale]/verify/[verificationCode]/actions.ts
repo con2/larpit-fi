@@ -27,7 +27,7 @@ export async function verifyRequest(locale: string, verificationCode: string) {
     return void redirect(`/verify/${verificationCode}`);
   }
 
-  await db.orm.public.ModerationRequest.where({ id: request.id }).update({
+  await db.orm.public.ModerationRequest.where({ id: request.id }).updateFirst({
     // not setting verificationCode to null in case they click the link in email again
     status: EditStatus.VERIFIED,
     verifiedAt: iso(new Date()),
@@ -38,7 +38,7 @@ export async function verifyRequest(locale: string, verificationCode: string) {
     request.submitter.email === request.submitterEmail &&
     !request.submitter.emailVerified
   ) {
-    await db.orm.public.User.where({ id: request.submitter.id }).update({
+    await db.orm.public.User.where({ id: request.submitter.id }).updateFirst({
       emailVerified: iso(new Date()),
     });
   }

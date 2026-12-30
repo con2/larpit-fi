@@ -47,7 +47,7 @@ export async function setOwnLarpRole(
       larpId,
       userId: user.id,
       role,
-    }).delete();
+    }).deleteFirst();
   }
 
   revalidatePath("/[locale]/larp/[larpId]", "page");

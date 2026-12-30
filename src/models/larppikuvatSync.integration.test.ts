@@ -143,7 +143,7 @@ describe("syncFromLarppikuvat", () => {
 
   it("finds the larp by the short address too", async () => {
     const larp = await createLarp();
-    await db.orm.public.Larp.where({ id: larp.id }).update({
+    await db.orm.public.Larp.where({ id: larp.id }).updateFirst({
       alias: "test-larp",
     });
 
@@ -171,7 +171,7 @@ describe("syncFromLarppikuvat", () => {
 
   it("follows a former alias of the larp", async () => {
     const larp = await createLarp();
-    await db.orm.public.Larp.where({ id: larp.id }).update({
+    await db.orm.public.Larp.where({ id: larp.id }).updateFirst({
       alias: "new-alias",
     });
     await db.orm.public.LarpAliasRedirect.create({

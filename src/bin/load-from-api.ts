@@ -188,7 +188,7 @@ async function loadTags(): Promise<Map<string, string> | null> {
     const tag = await db.orm.public.Tag.select("id").upsert({
       create: { slug, ...fields },
       update: fields,
-      conflictOn: { slug },
+      conflictOn: ["slug"],
     });
     idsBySlug.set(slug, tag.id);
   }

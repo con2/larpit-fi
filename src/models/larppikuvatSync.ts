@@ -130,7 +130,7 @@ export async function syncFromLarppikuvat({
       name: "Larppikuvat.fi ylläpito",
     },
     update: {},
-    conflictOn: { email: "yhteys@larppikuvat.fi" },
+    conflictOn: ["email"],
   });
 
   const result: SyncResult = {

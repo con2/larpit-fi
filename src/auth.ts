@@ -51,7 +51,7 @@ async function resolveUser(profile: KompassiProfile): Promise<string> {
     ? await db.orm.public.User.upsert({
         create: { email, name: profile.name ?? null },
         update: {},
-        conflictOn: { email },
+        conflictOn: ["email"],
       })
     : await db.orm.public.User.create({ email, name: profile.name ?? null });
 
@@ -72,7 +72,7 @@ async function syncEmail(userId: string, email: string) {
   if (!email) return;
   const holder = await db.orm.public.User.first({ email });
   if (holder) return; // either already up to date or taken by someone else
-  await db.orm.public.User.where({ id: userId }).update({ email });
+  await db.orm.public.User.where({ id: userId }).updateFirst({ email });
 }
 
 const config: NextAuthConfig = {

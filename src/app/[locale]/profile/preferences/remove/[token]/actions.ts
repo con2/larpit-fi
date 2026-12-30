@@ -31,7 +31,7 @@ export async function confirmAccountRemoval(locale: string, token: string) {
     // user's moderation history is preserved (submitterName/submitterEmail are
     // denormalized). Larps created by the user are NOT deleted (no FK from Larp
     // to User; ownership is only via the now-removed RelatedUser CREATED_BY rows).
-    await tx.orm.public.User.where({ id: user.id }).delete();
+    await tx.orm.public.User.where({ id: user.id }).deleteFirst();
   });
 
   revalidatePath(`/${locale}`);

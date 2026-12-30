@@ -187,7 +187,7 @@ export async function updateTag(id: string, form: TagForm): Promise<TagResult> {
       if (taken && taken.id !== id) return { ok: false, error: "slugTaken" };
     }
 
-    await tx.orm.public.Tag.where({ id }).update(form);
+    await tx.orm.public.Tag.where({ id }).updateFirst(form);
 
     const renamed =
       form.nameFi !== existing.nameFi || form.nameEn !== existing.nameEn;
@@ -265,7 +265,7 @@ export async function handleLarpTags(
 
   // API consumers polling with updatedAfter need to see tag changes, and updatedAt only moves on
   // writes to the larp row itself.
-  await tx.orm.public.Larp.where({ id: larpId }).update({
+  await tx.orm.public.Larp.where({ id: larpId }).updateFirst({
     updatedAt: iso(new Date()),
   });
 }

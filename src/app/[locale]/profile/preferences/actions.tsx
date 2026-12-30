@@ -35,7 +35,7 @@ export async function saveUserPreferences(locale: string, formData: FormData) {
     Object.fromEntries(formData.entries()),
   );
 
-  await db.orm.public.User.where({ id: user.id }).update({
+  await db.orm.public.User.where({ id: user.id }).updateFirst({
     name,
     editFormPreference,
   });

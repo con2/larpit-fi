@@ -28,7 +28,7 @@ async function createModerator() {
       role: UserRole.MODERATOR,
     },
     update: {},
-    conflictOn: { email: "moderator@larp.fi" },
+    conflictOn: ["email"],
   });
 }
 
@@ -389,7 +389,7 @@ describe("mergeLarps", () => {
     const b = await createLarp({ tagline: "B" });
     const moderator = await createModerator();
     const choices = await defaultChoices(a.id, b.id);
-    await db.orm.public.Larp.where({ id: b.id }).update({
+    await db.orm.public.Larp.where({ id: b.id }).updateFirst({
       updateCount: 5,
     });
 

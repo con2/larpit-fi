@@ -326,10 +326,14 @@ export async function changeLarpAlias(
   oldAlias: string | null,
   newAlias: string | null,
 ) {
-  await tx.orm.public.Larp.where({ id: larpId }).update({ alias: newAlias });
+  await tx.orm.public.Larp.where({ id: larpId }).updateFirst({
+    alias: newAlias,
+  });
   if (!newAlias) return;
 
-  await tx.orm.public.LarpAliasRedirect.where({ alias: newAlias }).delete();
+  await tx.orm.public.LarpAliasRedirect.where({
+    alias: newAlias,
+  }).deleteFirst();
   if (oldAlias && oldAlias !== newAlias) {
     await addLarpAliasRedirect(tx, oldAlias, larpId);
   }
@@ -343,7 +347,7 @@ export async function addLarpAliasRedirect(
   await tx.orm.public.LarpAliasRedirect.upsert({
     create: { alias, larpId },
     update: { larpId },
-    conflictOn: { alias },
+    conflictOn: ["alias"],
   });
 }
 

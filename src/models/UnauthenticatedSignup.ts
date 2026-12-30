@@ -37,15 +37,15 @@ export async function submitUnauthenticatedSignup(
     .first();
 
   if (existing) {
-    await db.orm.public.UnauthenticatedSignup.where({ id: existing.id }).update(
-      {
-        displayName,
-        signupStatus,
-        visibility,
-        verificationCode,
-        verifiedAt: null,
-      },
-    );
+    await db.orm.public.UnauthenticatedSignup.where({
+      id: existing.id,
+    }).updateFirst({
+      displayName,
+      signupStatus,
+      visibility,
+      verificationCode,
+      verifiedAt: null,
+    });
   } else {
     await db.orm.public.UnauthenticatedSignup.create({
       larpId,
@@ -108,9 +108,9 @@ export async function verifyUnauthenticatedSignup(
       await tx.orm.public.UnauthenticatedSignup.where({ larpId, email })
         .where((s) => s.verifiedAt.isNotNull())
         .deleteAndCount();
-      await tx.orm.public.UnauthenticatedSignup.where({ id: signup.id }).update(
-        { verifiedAt: iso(new Date()) },
-      );
+      await tx.orm.public.UnauthenticatedSignup.where({
+        id: signup.id,
+      }).updateFirst({ verifiedAt: iso(new Date()) });
     });
   }
 

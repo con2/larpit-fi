@@ -124,7 +124,7 @@ export async function handleLarpLinks(
 
   // API consumers polling with updatedAfter need to see link changes, and
   // updatedAt only moves on writes to the larp row itself.
-  await tx.orm.public.Larp.where({ id: larpId }).update({
+  await tx.orm.public.Larp.where({ id: larpId }).updateFirst({
     updatedAt: iso(new Date()),
   });
 }

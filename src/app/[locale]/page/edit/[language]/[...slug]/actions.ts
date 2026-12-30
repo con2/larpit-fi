@@ -41,7 +41,7 @@ export async function putPage(
     slug === frontPageSlug
       ? { title: page.title, ingress: page.ingress }
       : page;
-  await db.orm.public.Page.where({ slug, language }).update(update);
+  await db.orm.public.Page.where({ slug, language }).updateFirst(update);
 
   // The info menu in the app bar of every page lists page titles.
   revalidatePath("/", "layout");

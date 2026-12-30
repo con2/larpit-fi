@@ -156,7 +156,7 @@ export async function renamePage(
   const error = validatePageSlug(newSlug);
   if (error) return { ok: false, error };
   try {
-    await db.orm.public.Page.where({ slug, language }).update({
+    await db.orm.public.Page.where({ slug, language }).updateFirst({
       slug: newSlug,
     });
   } catch (error) {
@@ -177,7 +177,7 @@ export async function deletePage(
     language,
   });
   if (!page) return true;
-  await db.orm.public.Page.where({ slug, language }).delete();
+  await db.orm.public.Page.where({ slug, language }).deleteFirst();
   if (page.headerImageId) await deleteHeaderImage(page.headerImageId);
   return true;
 }

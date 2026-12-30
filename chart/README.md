@@ -18,7 +18,7 @@ cert-manager issues from the Gateway's `cert-manager.io/cluster-issuer` annotati
 
 ## Migrations
 
-The init container runs `src/bin/deploy-migrate.sh`: `migration check`, then `db migrate`, both
+The init container runs `src/bin/deploy-migrate.sh`: `migration check`, `db migrate`, then `db sign`, all
 through `src/bin/migrate.mjs` (the ORM command family only). `db migrate` replays the on-disk
 migration graph from the database's contract signature; it never plans anything itself.
 

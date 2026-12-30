@@ -40,7 +40,7 @@ export async function saveLocalSignupSettings(
   const formData = normalizeFormData(data);
   const parsed = LocalSignupSettingsSchema.parse(formData);
 
-  await db.orm.public.Larp.where({ id: larpId }).update({
+  await db.orm.public.Larp.where({ id: larpId }).updateFirst({
     localSignupStatus: parsed.localSignupStatus,
     localSignupCode:
       parsed.localSignupStatus === LocalSignupStatus.CODE_REQUIRED

@@ -268,7 +268,7 @@ export async function mergeLarps(
     await mergeRelatedRows(tx, aId, bId);
     await mergeLinks(tx, aId, bId, choices.keepLinkIds);
 
-    await tx.orm.public.Larp.where({ id: bId }).delete();
+    await tx.orm.public.Larp.where({ id: bId }).deleteFirst();
 
     if (merged.alias !== a.alias) {
       await changeLarpAlias(tx, aId, a.alias, merged.alias as string | null);
@@ -277,7 +277,7 @@ export async function mergeLarps(
     }
 
     const { alias: _alias, ...columns } = merged;
-    await tx.orm.public.Larp.where({ id: aId }).update({
+    await tx.orm.public.Larp.where({ id: aId }).updateFirst({
       ...(columns as Omit<MergeLarpRow, "alias" | "id" | "updateCount">),
       updatedAt: iso(new Date()),
       updateCount: a.updateCount + 1,
